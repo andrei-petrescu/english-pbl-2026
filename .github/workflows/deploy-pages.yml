@@ -16,7 +16,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Gate: only run when the push is a squash-merge of a feature/fix PR.
+  # GitHub's squash-merge rewrites the commit message to the PR title, so
+  # PRs named "feat: ..." or "fix: ..." produce commits with the same prefix.
+  # Chores, docs, tests and direct pushes to main are skipped.
+  check-deploy:
+    if: >-
+      github.event_name == 'push' &&
+      (contains(github.event.head_commit.message, 'feat:') ||
+       contains(github.event.head_commit.message, 'fix:'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Proceed
+        run: echo "Deploying — ${{ github.event.head_commit.message }}"
+
   test:
+    needs: check-deploy
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -37,7 +52,7 @@ jobs:
         run: npm test
 
   deploy:
-    needs: test
+    needs: [check-deploy, test]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
