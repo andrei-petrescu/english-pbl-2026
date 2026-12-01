@@ -56,6 +56,21 @@ test("each page places its running label after the main heading", () => {
   }
 });
 
+test("the design system is defined by the self-hosted Newsreader face", () => {
+  assert.ok(existsSync("styles.css"), "styles.css should exist");
+  const css = readFileSync("styles.css", "utf8");
+
+  // The editorial character depends on a locally hosted serif, not a webfont
+  // service. Pin both the self-hosted faces and the absence of any remote
+  // font so a Google Fonts swap cannot slip through silently.
+  assert.match(css, /url\(["']assets\/Newsreader-Regular\.ttf["']\)/, "regular Newsreader should be self-hosted");
+  assert.match(css, /url\(["']assets\/Newsreader-SemiBold\.ttf["']\)/, "semibold Newsreader should be self-hosted");
+  for (const file of ["Newsreader-Regular.ttf", "Newsreader-SemiBold.ttf"]) {
+    assert.ok(existsSync(`assets/${file}`), `assets/${file} should exist`);
+  }
+  assert.doesNotMatch(css, /https?:\/\/[^"']*fonts\.(googleapis|gstatic)\.com/, "styles should not load fonts from a webfont service");
+});
+
 test("page contents links target the sections they name", () => {
   const contents = {
     "wellbeing.html": [

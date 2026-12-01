@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Plain static HTML, CSS, and JavaScript; no deployment target was specified.
+Plain static HTML, CSS, and JavaScript; deployed to GitHub Pages.
 
 ## Users
 
