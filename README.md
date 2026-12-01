@@ -32,4 +32,8 @@ survey's promise to send and store nothing (including with JavaScript off).
 `npm run report` opens the generated HTML report.
 
 In CI, the deploy workflow runs the same suite in a `test` job before the
-deploy job, so a broken site cannot reach the live Pages URL.
+deploy job. The workflow is gated to feature/fix work: a PR named `feat:` or
+`fix:` runs the `test` job (giving the PR a CI check) and only a passing
+`test` job permits the `deploy` job. Chores, docs, and tests-only PRs skip the
+gate and get no CI check, so a *broken* site only reaches the live Pages URL
+via a `feat:`/`fix:` PR whose tests pass — never one whose tests fail.

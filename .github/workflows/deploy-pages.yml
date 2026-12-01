@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -16,15 +17,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Gate: only run when the push is a squash-merge of a feature/fix PR.
-  # GitHub's squash-merge rewrites the commit message to the PR title, so
-  # PRs named "feat: ..." or "fix: ..." produce commits with the same prefix.
-  # Chores, docs, tests and direct pushes to main are skipped.
+  # Gate: only run for feature/fix work. On push, that is a squash-merge of a
+  # feature/fix PR (GitHub rewrites the commit message to the PR title); on
+  # pull_request, it is the PR title directly. This gives PRs a CI check so the
+  # gate is enforced *before* merge. Chores, docs, tests, and direct pushes
+  # to main are skipped.
   check-deploy:
     if: >-
-      github.event_name == 'push' &&
-      (contains(github.event.head_commit.message, 'feat:') ||
-       contains(github.event.head_commit.message, 'fix:'))
+      (github.event_name == 'push' &&
+       (contains(github.event.head_commit.message, 'feat:') ||
+        contains(github.event.head_commit.message, 'fix:'))) ||
+      (github.event_name == 'pull_request' &&
+       (contains(github.event.pull_request.title, 'feat:') ||
+        contains(github.event.pull_request.title, 'fix:')))
     runs-on: ubuntu-latest
     steps:
       - name: Proceed
