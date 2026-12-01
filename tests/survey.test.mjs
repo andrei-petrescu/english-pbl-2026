@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import test from "node:test";
+import { test } from "@playwright/test";
 
 function createSurveyHarness() {
   assert.ok(existsSync("survey.js"), "survey.js should enable the safe demo");
