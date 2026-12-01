@@ -57,6 +57,10 @@ jobs:
         run: npm test
 
   deploy:
+    # Only the merged main branch actually deploys. On a pull_request run the
+    # source ref is refs/pull/<n>/merge, which the github-pages environment
+    # rejects; guard it so the job is *skipped* (clean) rather than failing.
+    if: github.event_name != 'pull_request'
     needs: [check-deploy, test]
     environment:
       name: github-pages

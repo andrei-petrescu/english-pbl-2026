@@ -26,6 +26,9 @@ test("GitHub Pages workflow deploys a minimal site artifact from main", () => {
   // The gate must cover both events: feature/fix pushes and feature/fix PRs.
   assert.match(workflow, /github\.event_name == 'push'/);
   assert.match(workflow, /github\.event_name == 'pull_request'/);
+  // On a PR the deploy job is skipped (the environment rejects non-main refs),
+  // only ever deploying from main.
+  assert.match(workflow, /if:\s*github\.event_name != 'pull_request'/);
   assert.match(workflow, /cp\s+\*\.html\s+styles\.css\s+survey\.js\s+_site\//);
   assert.match(workflow, /cp\s+-R\s+assets\s+_site\/assets/);
   assert.match(workflow, /path:\s*_site\b/);
