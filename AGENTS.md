@@ -17,9 +17,11 @@ A multi-page, **static** student well-being guide (plain HTML, CSS, and JavaScri
 1. **Privacy.** Never add or commit real student names, contact details, free-text disclosures, or any identifying information. The repository is public.
 2. **The survey must collect nothing.** It is a local demonstration only: the form must be cleared and announce that nothing was sent or stored. Do not add persistence, network calls, analytics, or cookie storage — with or without JavaScript. If a real survey is ever needed, it requires separate approval and a new implementation, not a change to this prototype.
 3. **No school endorsement.** Do not imply ICHB endorses this prototype, and do not present general school contact channels as private counselling.
-4. **Support information must stay source-attributed.** Support and health details can change; keep the cited sources (see `PRODUCT.md`) and flag any change so it can be rechecked before publication.
-5. **Design.** Follow `DESIGN.md`: paper-first palette, no shadows/gradients/rounded cards, no dashboard patterns, page labels *below* h1, visible keyboard focus, semantic headings, and no new student-data questions.
-6. **Accessibility.** The site must work with keyboard navigation and assistive technology. Preserve the tested behaviors (loading, navigation, keyboard access, responsive layout) in `tests/e2e/`.
+4. **New files must be registered for deployment.** The Pages workflow (`deploy-pages.yml`) copies an explicit list — `*.html`, `styles.css`, `survey.js`, and `assets/`. If you add a new page, script, style, or asset, add it to that `cp` step in the same change, or the site deploys without it (the tests check the exact `cp` lines, so an unregistered file will fail CI).
+5. **The CI deploy gate is narrower than it sounds.** The workflow only runs its `test` job for commits whose message contains `feat:` or `fix:` (the conventional-commit prefixes of squashed feature/fix PRs). Chores, docs, and tests-only changes skip the gate by design. So "a broken site cannot be deployed" is true only for feature and fix PRs — not for every push.
+6. **Support information must stay source-attributed.** Support and health details can change; keep the cited sources (see `PRODUCT.md`) and flag any change so it can be rechecked before publication.
+7. **Design.** Follow `DESIGN.md`: paper-first palette, no shadows/gradients/rounded cards, no dashboard patterns, page labels *below* h1, visible keyboard focus, semantic headings, and no new student-data questions.
+8. **Accessibility.** The site must work with keyboard navigation and assistive technology. Preserve the tested behaviors (loading, navigation, keyboard access, responsive layout) in `tests/e2e/`.
 
 ## Working conventions
 

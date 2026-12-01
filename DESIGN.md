@@ -106,6 +106,8 @@ Warm paper, green-black ink, terracotta marks, and muted gold details create a r
 
 **Character:** Newsreader gives headings a literary, school-paper voice; the sans-serif keeps paragraphs, controls, and source notes practical and easy to scan.
 
+**Self-hosted faces.** The Regular and SemiBold Newsreader files live in `assets/` and are loaded with `@font-face`. Never load a webfont service (e.g. Google Fonts) in place of them — the editorial look depends on the local files, and the deploy workflow copies `assets/` so they ship.
+
 ### Hierarchy
 - **Display** (560, `clamp(2.75rem, 6vw, 5rem)`, line-height 0.98, tracking -0.035em): Page h1; at 560px and below it becomes `clamp(2.4rem, 12vw, 3.8rem)`.
 - **Headline** (560, `clamp(1.65rem, 3vw, 2.1rem)`, line-height 1.12): Section h2.
@@ -167,6 +169,24 @@ Use square corners (`border-radius: 0`) and fine, mostly 1px dividers. Buttons, 
 - Use native checkboxes inside clearly labeled fieldsets.
 - Keep a visible focus outline and clear disabled styling.
 - Submission remains a local demonstration: clear the form and announce that nothing was sent or saved.
+
+### Repeated structural classes
+
+These classes carry page structure or accessibility behavior and are relied on by the tests in `tests/`; treat them as part of the design system, not free-form utility names.
+
+- **`.skip-link`** — visually hidden skip-to-content link, the first tab stop on every page.
+- **`.wordmark`** — the site header brand (`.wordmark-title`, `.wordmark-note`); a link to `index.html`.
+- **`.site-nav`** — the primary navigation row (carries `aria-label="Primary navigation"`).
+- **`.page-layout`** — the two-column reading/rail grid (`.home-layout` widens the reading column).
+- **`.reading-column` / `.contents-rail`** — the article and the margin rail.
+- **`.edition-line`** — the running label placed *below* each page's h1.
+- **`.resource-link` / `.source-note`** — attribution styles for cited links and source disclaimers.
+- **`.margin-note` / `.urgent-note`** — editorial callouts (gold and terracotta top rules).
+- **`.directory-entry` / `.entry-label`** — the support directory rows.
+- **`.choice-row`** — a single survey checkbox row.
+- **`.button`** (`.button-primary`, `.button-quiet`) — the control styles.
+
+New structural classes should be added here in the same change.
 
 ## Do's and Don'ts
 
