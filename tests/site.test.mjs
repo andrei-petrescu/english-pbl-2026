@@ -80,9 +80,12 @@ test("page contents links target the sections they name", () => {
       "asking-for-help",
     ],
     "resources.html": [
-      "adolescent-mental-health",
-      "stress-guide",
-      "talk-to-someone",
+      "prevent-burnout",
+      "handle-exam-stress",
+      "organize-schedule",
+      "recognize-struggles",
+      "understand-feelings",
+      "learn-from-mistakes",
     ],
     "survey.html": ["privacy-heading", "needs-question", "impact-question"],
   };

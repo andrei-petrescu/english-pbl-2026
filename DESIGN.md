@@ -186,6 +186,10 @@ These classes carry page structure or accessibility behavior and are relied on b
 - **`.choice-row`** — a single survey checkbox row.
 - **`.button`** (`.button-primary`, `.button-quiet`) — the control styles.
 
+- **`.interview`** — an interview section on the resources page (heading, video, transcript).
+- **`.interview-media`** — the video frame; keeps the `<video>` full-width and on-palette.
+- **`.transcript`** — the collapsible transcript (`<details>`/`<summary>`) under each video.
+
 New structural classes should be added here in the same change.
 
 ## Do's and Don'ts

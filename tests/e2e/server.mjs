@@ -24,6 +24,8 @@ const contentTypes = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".ico": "image/x-icon",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 
 const rootFiles = new Set([
@@ -53,7 +55,11 @@ function resolveFile(urlPath) {
   }
 
   const rel = relative(repoRoot, absolute);
-  if (rootFiles.has(rel) || rel.startsWith("assets" + sep)) {
+  if (
+    rootFiles.has(rel) ||
+    rel.startsWith("assets" + sep) ||
+    rel.startsWith("resources" + sep)
+  ) {
     return absolute;
   }
   return null;
