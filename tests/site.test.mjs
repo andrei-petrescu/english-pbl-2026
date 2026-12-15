@@ -10,7 +10,9 @@ const pages = [
   "survey.html",
 ];
 
-test("each guide page links to every destination and marks itself current", () => {
+const navPages = ["index.html", "resources.html"];
+
+test("each guide page links to the two nav pages and marks itself current when linked", () => {
   for (const page of pages) {
     assert.ok(existsSync(page), `${page} should exist`);
 
@@ -20,29 +22,33 @@ test("each guide page links to every destination and marks itself current", () =
     );
     assert.ok(navigation, `${page} should have primary navigation`);
 
-    const links = [...navigation[1].matchAll(/<a\b([^>]*)>/gi)].map(
-      ([, attributes]) => ({
-        href: attributes.match(/\bhref=["']([^"']+)["']/i)?.[1],
-        current: attributes.match(/\baria-current=["']([^"']+)["']/i)?.[1],
-      }),
-    );
+    const navContent = navigation[1].replace(/<!--[\s\S]*?-->/g, "");
+    const links = [...navContent.matchAll(/<a\b([^>]*)>/gi)].map(([, attrs]) => ({
+      href: attrs.match(/\bhref=["']([^"']+)["']/i)?.[1],
+      current: attrs.match(/\baria-current=["']([^"']+)["']/i)?.[1],
+    }));
 
     assert.deepEqual(
       links.map(({ href }) => href).sort(),
-      [...pages].sort(),
-      `${page} should link to all guide pages`,
+      [...navPages].sort(),
+      `${page} should link to Start here and Interviews`,
     );
-    assert.equal(
-      links.filter(({ href, current }) => href === page && current === "page")
-        .length,
-      1,
-      `${page} should mark its own navigation link as current`,
-    );
+
+    const current = links.filter(({ current }) => current === "page");
+    if (navPages.includes(page)) {
+      assert.equal(current.length, 1, `${page} should mark its own nav link current`);
+      assert.equal(current[0].href, page, `${page} should mark its own link current`);
+    } else {
+      assert.equal(current.length, 0, `${page} is not in the nav and should not mark a link current`);
+    }
   }
 });
 
-test("each page places its running label after the main heading", () => {
-  for (const page of pages) {
+test("each article page places its running label after the main heading", () => {
+  // resources.html carries a single 'Interviews' heading with no running label.
+  const labeledPages = ["index.html", "wellbeing.html", "support.html", "survey.html"];
+
+  for (const page of labeledPages) {
     const html = readFileSync(page, "utf8");
     const headingIndex = html.indexOf("<h1");
     const labelIndex = html.indexOf('class="edition-line"');
@@ -60,9 +66,6 @@ test("the design system is defined by the self-hosted Newsreader face", () => {
   assert.ok(existsSync("styles.css"), "styles.css should exist");
   const css = readFileSync("styles.css", "utf8");
 
-  // The editorial character depends on a locally hosted serif, not a webfont
-  // service. Pin both the self-hosted faces and the absence of any remote
-  // font so a Google Fonts swap cannot slip through silently.
   assert.match(css, /url\(["']assets\/Newsreader-Regular\.ttf["']\)/, "regular Newsreader should be self-hosted");
   assert.match(css, /url\(["']assets\/Newsreader-SemiBold\.ttf["']\)/, "semibold Newsreader should be self-hosted");
   for (const file of ["Newsreader-Regular.ttf", "Newsreader-SemiBold.ttf"]) {
@@ -73,11 +76,11 @@ test("the design system is defined by the self-hosted Newsreader face", () => {
 
 test("page contents links target the sections they name", () => {
   const contents = {
-    "wellbeing.html": [
-      "school-pressure",
-      "relationships",
-      "change-and-uncertainty",
-      "asking-for-help",
+    "index.html": [
+      "approach-relationships",
+      "be-more-open",
+      "say-what-bothers-you",
+      "become-the-best-version-of-yourself",
     ],
     "resources.html": [
       "prevent-burnout",
@@ -87,7 +90,6 @@ test("page contents links target the sections they name", () => {
       "understand-feelings",
       "learn-from-mistakes",
     ],
-    "survey.html": ["privacy-heading", "needs-question", "impact-question"],
   };
 
   for (const [page, sectionIds] of Object.entries(contents)) {

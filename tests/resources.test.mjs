@@ -13,18 +13,11 @@ const interviews = [
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-test("resources page has one 'Resources' h1 with an 'Interviews' label after it", () => {
+test("resources page has a single 'Interviews' h1", () => {
   const html = readFileSync("resources.html", "utf8");
 
   assert.equal((html.match(/<h1\b/g) || []).length, 1, "exactly one h1");
-  assert.match(html, /<h1[^>]*>\s*Resources\s*<\/h1>/, "the h1 reads 'Resources'");
-
-  const h1Index = html.indexOf("<h1");
-  const labelIndex = html.indexOf('class="edition-line"');
-  assert.ok(h1Index !== -1, "resources.html should have a main heading");
-  assert.ok(labelIndex !== -1, "resources.html should have a running label");
-  assert.ok(labelIndex > h1Index, "the running label should follow the h1");
-  assert.match(html, /class="edition-line"[^>]*>\s*Interviews\s*</, "the label reads 'Interviews'");
+  assert.match(html, /<h1[^>]*>\s*Interviews\s*<\/h1>/, "the h1 reads 'Interviews'");
 });
 
 test("resources page lists six interview sections with video, subtitle track, and transcript", () => {
@@ -58,7 +51,7 @@ test("resources page lists six interview sections with video, subtitle track, an
 });
 
 
-test("resources page keeps the full primary navigation", () => {
+test("resources page keeps the primary navigation", () => {
   const html = readFileSync("resources.html", "utf8");
   const navigation = html.match(
     /<nav\b[^>]*aria-label=["']Primary navigation["'][^>]*>([\s\S]*?)<\/nav>/i,
@@ -70,7 +63,7 @@ test("resources page keeps the full primary navigation", () => {
   );
   assert.deepEqual(
     [...links].sort(),
-    ["index.html", "resources.html", "support.html", "survey.html", "wellbeing.html"].sort(),
-    "resources.html should link to all five guide pages",
+    ["index.html", "resources.html"].sort(),
+    "resources.html should link to Start here and Interviews",
   );
 });
