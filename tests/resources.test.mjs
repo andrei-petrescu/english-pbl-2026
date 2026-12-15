@@ -53,5 +53,24 @@ test("resources page lists six interview sections with video, subtitle track, an
 
     assert.match(section, /<details[^>]*class="transcript"/, `section ${index} should have a transcript box`);
     assert.match(section, /<summary[^>]*>\s*Read transcript\s*<\/summary>/, `section ${index} transcript should be labelled 'Read transcript'`);
+    assert.doesNotMatch(section, /<details[^>]*\bopen\b/, `section ${index} transcript should start collapsed`);
   });
+});
+
+
+test("resources page keeps the full primary navigation", () => {
+  const html = readFileSync("resources.html", "utf8");
+  const navigation = html.match(
+    /<nav\b[^>]*aria-label=["']Primary navigation["'][^>]*>([\s\S]*?)<\/nav>/i,
+  );
+  assert.ok(navigation, "resources.html should have primary navigation");
+  const navContent = navigation[1].replace(/<!--[\s\S]*?-->/g, "");
+  const links = [...navContent.matchAll(/<a\b([^>]*)>/gi)].map(
+    ([, attrs]) => attrs.match(/\bhref=["']([^"']+)["']/i)?.[1],
+  );
+  assert.deepEqual(
+    [...links].sort(),
+    ["index.html", "resources.html", "support.html", "survey.html", "wellbeing.html"].sort(),
+    "resources.html should link to all five guide pages",
+  );
 });
