@@ -75,6 +75,7 @@ jobs:
           mkdir _site
           cp *.html styles.css survey.js _site/
           cp -R assets _site/assets
+          cp -R resources _site/resources
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -427,6 +427,60 @@ p {
   font-weight: 600;
 }
 
+.interview {
+  margin-top: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.interview h2 {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.interview-media {
+  margin: 1.25rem 0 0;
+}
+
+.interview-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+}
+
+.transcript {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.transcript summary {
+  padding: 0.85rem 0.1rem;
+  color: var(--terracotta);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.transcript summary:hover {
+  color: var(--ink);
+}
+
+.transcript summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.transcript p {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+}
+
+.transcript p:last-child {
+  margin-bottom: 0.5rem;
+}
+
 .survey-form {
   margin-top: 2rem;
 }

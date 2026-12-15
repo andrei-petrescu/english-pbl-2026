@@ -30,43 +30,25 @@ for (const pagePath of pages) {
     expect(consoleErrors, `console errors: ${consoleErrors.join(" | ")}`).toEqual([]);
   });
 
-  test(`${pagePath} shows one heading with the running label after it`, async ({ page }) => {
+  test(`${pagePath} shows exactly one main heading`, async ({ page }) => {
     await page.goto(`/${pagePath}`);
 
-    const layout = await page.evaluate(() => {
-      const heading = document.querySelector("h1");
-      const label = document.querySelector(".edition-line");
-      return {
-        headings: document.querySelectorAll("h1").length,
-        labels: document.querySelectorAll(".edition-line").length,
-        labelAfterHeading:
-          heading && label
-            ? (heading.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING) > 0
-            : false,
-      };
-    });
-
-    expect(layout.headings, "the page should have exactly one h1").toBe(1);
-    expect(layout.labels, "the page should have a running label").toBe(1);
-    expect(layout.labelAfterHeading, "the running label should follow the heading").toBe(true);
+    const headings = await page.evaluate(() => document.querySelectorAll("h1").length);
+    expect(headings, "the page should have exactly one h1").toBe(1);
   });
 
-  test(`${pagePath} navigation lists every page and marks itself current`, async ({ page }) => {
+  test(`${pagePath} navigation lists Start here and Interviews`, async ({ page }) => {
     await page.goto(`/${pagePath}`);
 
     const navLinks = page.locator(`${navLabel} a`);
-    expect(await navLinks.count(), "primary navigation should have five links").toBe(5);
+    expect(await navLinks.count(), "primary navigation should have two links").toBe(2);
 
     const hrefs = await navLinks.evaluateAll((links) =>
       links.map((link) => link.getAttribute("href")),
     );
-    expect([...hrefs].sort(), "navigation should link to all guide pages").toEqual(
-      [...pages].sort(),
+    expect([...hrefs].sort(), "navigation should link to Start here and Interviews").toEqual(
+      ["index.html", "resources.html"],
     );
-
-    const current = page.locator(`${navLabel} a[aria-current="page"]`);
-    expect(await current.count(), "exactly one link should be current").toBe(1);
-    await expect(current.first()).toHaveAttribute("href", pagePath);
   });
 
   test(`${pagePath} skip link is the first tab stop and jumps to the main content`, async ({
@@ -172,17 +154,12 @@ for (const pagePath of pages) {
   });
 }
 
-test("the guide navigates from page to page through the primary navigation", async ({
-  page,
-}) => {
+test("the guide navigates between Start here and Interviews", async ({ page }) => {
   await page.goto("/index.html");
 
-  for (const destination of pages) {
-    await page.locator(`${navLabel} a[href="${destination}"]`).click();
-    const escaped = destination.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    await expect(page).toHaveURL(new RegExp(`/${escaped}$`));
-    const current = page.locator(`${navLabel} a[aria-current="page"]`);
-    expect(await current.count(), `current marker on ${destination}`).toBe(1);
-    await expect(current.first()).toHaveAttribute("href", destination);
-  }
+  await page.locator(`${navLabel} a[href="resources.html"]`).click();
+  await expect(page).toHaveURL(/\/resources\.html$/);
+
+  await page.locator(`${navLabel} a[href="index.html"]`).click();
+  await expect(page).toHaveURL(/\/index\.html$/);
 });

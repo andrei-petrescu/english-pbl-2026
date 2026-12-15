@@ -31,6 +31,7 @@ test("GitHub Pages workflow deploys a minimal site artifact from main", () => {
   assert.match(workflow, /if:\s*github\.event_name != 'pull_request'/);
   assert.match(workflow, /cp\s+\*\.html\s+styles\.css\s+survey\.js\s+_site\//);
   assert.match(workflow, /cp\s+-R\s+assets\s+_site\/assets/);
+  assert.match(workflow, /cp\s+-R\s+resources\s+_site\/resources/);
   assert.match(workflow, /path:\s*_site\b/);
   assert.doesNotMatch(workflow, /cp\s+-R\s+\.\s+_site/);
 });
